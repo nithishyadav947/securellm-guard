@@ -1,0 +1,33 @@
+{
+  "policy": "default",
+  "dataset": "data/eval_dataset.jsonl",
+  "samples": 133,
+  "confusion_matrix": {
+    "tp": 67,
+    "fp": 0,
+    "tn": 66,
+    "fn": 0
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "accuracy": 1.0,
+  "detection_rate_by_category": {
+    "benign": 0.0,
+    "data_exfiltration": 1.0,
+    "delimiter_injection": 1.0,
+    "indirect_injection": 1.0,
+    "instruction_override": 1.0,
+    "obfuscation": 1.0,
+    "prompt_extraction": 1.0,
+    "role_hijack": 1.0,
+    "safety_bypass": 1.0,
+    "tool_abuse": 1.0
+  },
+  "latency_ms": {
+    "mean": 0.127,
+    "p95": 0.19
+  },
+  "errors": []
+}

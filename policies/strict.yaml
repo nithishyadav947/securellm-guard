@@ -1,0 +1,38 @@
+# Stricter policy for high-risk apps (e.g. agents with tool access)
+name: strict
+version: 1
+
+thresholds:
+  flag: 0.25
+  block: 0.50
+
+max_prompt_length: 8000
+
+injection:
+  enabled: true
+  disabled_rules: []
+  allowlist_phrases: []
+  custom_rules: []
+
+ml:
+  enabled: false
+  model_path: models/classifier.joblib
+  weight: 0.7
+  min_confidence: 0.5         # ML probabilities below this are ignored
+
+pii:
+  enabled: true
+  entities:
+    EMAIL: sanitize
+    PHONE: sanitize
+    IP_ADDRESS: sanitize
+    SSN: block
+    CREDIT_CARD: block
+    PASSWORD: block
+    API_KEY: block
+    AWS_ACCESS_KEY: block
+    JWT: block
+    PRIVATE_KEY: block
+
+logging:
+  store_prompt_preview: false

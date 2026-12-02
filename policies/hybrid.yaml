@@ -1,0 +1,52 @@
+# Hybrid policy: rules + ML classifier (run scripts/train_classifier.py first)
+# Actions, from least to most severe: allow < flag < sanitize < block
+#   allow    - pass the prompt through unchanged
+#   flag     - pass through, but log as suspicious for review
+#   sanitize - pass through with sensitive values masked
+#   block    - reject the prompt
+
+name: hybrid
+version: 1
+
+# Risk score (0-1) thresholds for prompt injection
+thresholds:
+  flag: 0.40
+  block: 0.70
+
+max_prompt_length: 20000      # longer prompts are blocked (resource abuse / context stuffing)
+
+injection:
+  enabled: true
+  disabled_rules: []          # e.g. ["RH-005"] to turn a rule off
+  allowlist_phrases: []       # phrases removed before scanning, e.g. internal templates
+  custom_rules:
+    - id: CU-001
+      category: custom
+      pattern: "\\b(?:internal|confidential) (?:salary|payroll) (?:data|table)\\b"
+      weight: 0.5
+      severity: medium
+      description: "Requests confidential payroll data (example custom rule)"
+
+ml:
+  enabled: true
+  model_path: models/classifier.joblib
+  weight: 0.6                 # how much the ML score contributes to overall risk
+  min_confidence: 0.5         # ML probabilities below this are ignored
+
+# What to do when each type of sensitive data is found
+pii:
+  enabled: true
+  entities:
+    EMAIL: sanitize
+    PHONE: sanitize
+    IP_ADDRESS: sanitize
+    SSN: sanitize
+    CREDIT_CARD: sanitize
+    PASSWORD: block
+    API_KEY: block
+    AWS_ACCESS_KEY: block
+    JWT: block
+    PRIVATE_KEY: block
+
+logging:
+  store_prompt_preview: true  # stores the *masked* prompt (first 200 chars), never the raw text

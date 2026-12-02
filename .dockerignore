@@ -1,0 +1,7 @@
+__pycache__
+.pytest_cache
+data/events.db
+models/
+reports/
+tests/
+.git

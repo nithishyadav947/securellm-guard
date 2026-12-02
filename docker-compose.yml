@@ -1,0 +1,16 @@
+services:
+  guard:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GUARD_POLICY: default          # default | strict | hybrid
+      GUARD_API_KEY: ${GUARD_API_KEY:-}   # set to require an X-API-Key header
+      LOG_LEVEL: INFO
+    volumes:
+      - guard-data:/app/data         # keeps the event log between restarts
+      - ./policies:/app/policies:ro  # edit policies on the host, then POST /v1/policies/reload
+    restart: unless-stopped
+
+volumes:
+  guard-data:
